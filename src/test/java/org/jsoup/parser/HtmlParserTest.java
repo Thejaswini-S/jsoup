@@ -3344,6 +3344,24 @@ public class HtmlParserTest {
             assertDeepBodyReset(20, 16);
         }
 
+        @ParameterizedTest @ValueSource(ints = {16, 512})
+        void reconstructFormattingElementsAtDepthLimit(int maxDepth) {
+            StringBuilder html = new StringBuilder("<p><b><i><u><em><strong><s><code></p>");
+            for (int i = 0; i < maxDepth; i++)
+                html.append("<div>");
+            html.append("<span id=tail>One</span>Two");
+
+            Document doc = Jsoup.parse(html.toString(), Parser.htmlParser().setMaxDepth(maxDepth));
+
+            assertEquals(maxDepth, doc.select("div").size());
+            for (String tag : new String[] {"b", "i", "u", "em", "strong", "s", "code"})
+                assertEquals(2, doc.select(tag).size(), tag);
+            assertEquals("One", doc.expectFirst("#tail").text());
+            assertEquals("OneTwo", doc.body().text());
+            for (Element el : doc.getAllElements())
+                assertTrue(depth(el) <= maxDepth, el.tagName());
+        }
+
         private void assertDeepBodyReset(int nesting, int maxDepth) {
             StringBuilder html = new StringBuilder("<dl><b>");
             for (int i = 0; i < nesting; i++) {

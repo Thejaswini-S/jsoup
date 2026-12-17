@@ -6,6 +6,7 @@
 * Added the opt-in `Tag.RcDataRecover` option to recover content after missing `title` or `textarea` end tags. [#2640](https://github.com/jhy/jsoup/issues/2640)
 
 ### Bug Fixes
+* Fixed an `IndexOutOfBoundsException` when reconstructing unclosed formatting elements after deeply nested HTML reaches the parser's maximum depth. [#2680](https://github.com/jhy/jsoup/issues/2680)
 * Fixed `Element.shallowClone()`, `Document.shallowClone()`, and `Document.clone()` which could retain cached child elements from the original. After adding children to a shallow clone, `children()` could return the original's children instead of the clone's own. [#2638](https://github.com/jhy/jsoup/issues/2638)
 
 ## 1.24.1 (2026-Nov-03)

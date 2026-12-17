@@ -1235,6 +1235,13 @@ public class HtmlTreeBuilder extends TreeBuilder {
             doInsertElement(newEl);
 
             // 10. replace entry with new entry
+            if (size != formattingElements.size()) {
+                // Depth pruning during insertion may remove earlier formatting entries.
+                pos = formattingElements.indexOf(entry);
+                if (pos == -1)
+                    break;
+                size = formattingElements.size();
+            }
             formattingElements.set(pos, newEl);
 
             // 11
